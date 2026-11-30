@@ -15,7 +15,7 @@ boot:
   parallel_roles: true
 
 registry:
-  server: localhost:5555
+  server: localhost:6666
 
 volumes:
   - ~/app/acme:/rails/acme
