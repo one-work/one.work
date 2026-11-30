@@ -8,6 +8,7 @@ module Org
     include Wechat::Ext::Organ
     include Space::Ext::Organ
     include Bench::Ext::Organ
+    include Print::Ext::Organ
 
     #after_create_commit :init_provider_later
 
