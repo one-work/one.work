@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_18_145119) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -3631,6 +3631,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_18_145119) do
     t.integer "desks_count"
     t.time "start_at", precision: 6
     t.time "finish_at", precision: 6
+    t.integer "printer_aims_count"
+    t.boolean "printer_online"
+    t.boolean "auto_prepare"
     t.index ["area_id"], name: "index_org_organs_on_area_id"
     t.index ["cache_id"], name: "index_org_organs_on_cache_id"
     t.index ["corp_user_id"], name: "index_org_organs_on_corp_user_id"
@@ -3819,6 +3822,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_18_145119) do
     t.datetime "updated_at", null: false
     t.string "type"
     t.string "unit"
+    t.string "align"
     t.index ["template_id"], name: "index_print_template_items_on_template_id"
   end
 
