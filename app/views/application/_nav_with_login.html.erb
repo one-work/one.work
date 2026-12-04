@@ -3,3 +3,6 @@
 <%= link_to '标准化服务', { controller: '/bench/facilitates' }, data: { turbo_frame: 'main' }, class: active_helper(controllers: ['facilitates'], active: 'navbar-item is-active', item: 'navbar-item') %>
 <%= link_to t('eventual.places.index.title'), { controller: '/eventual/places' }, data: { turbo_frame: 'main' }, class: active_helper(controllers: ['places'], active: 'navbar-item is-active', item: 'navbar-item') %>
 <%= render 'markdown_navbar' %>
+<%= link_to('/ui', data: { turbo_frame: 'main' }, class: active_helper(controllers: ['ui/home'], active: 'navbar-item is-active', item: 'navbar-item')) do %>
+  <span><%= t('ui.home.index.title') %></span>
+<% end %>
