@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_064039) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -5631,7 +5631,6 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_064039) do
     t.string "markdown"
     t.string "title"
     t.string "html"
-    t.string "identifier"
     t.string "controller_name"
     t.string "action_name"
     t.string "note"
