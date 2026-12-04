@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_04_054727) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -301,6 +301,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
     t.boolean "starred"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "official"
+    t.integer "position"
     t.index ["app_id"], name: "index_auth_app_views_on_app_id"
   end
 
@@ -314,6 +316,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
     t.string "name"
     t.string "note"
     t.boolean "enabled"
+    t.boolean "official"
     t.index ["appid"], name: "index_auth_apps_on_appid"
     t.index ["creator_id"], name: "index_auth_apps_on_creator_id"
   end
@@ -3823,6 +3826,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
     t.string "type"
     t.string "unit"
     t.string "align"
+    t.string "expr"
     t.index ["template_id"], name: "index_print_template_items_on_template_id"
   end
 
@@ -3845,6 +3849,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "spec"
+    t.boolean "global"
     t.index ["organ_id"], name: "index_print_templates_on_organ_id"
   end
 
@@ -5620,6 +5625,19 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_034915) do
     t.index ["organ_id"], name: "index_trade_wallets_on_organ_id"
     t.index ["user_id"], name: "index_trade_wallets_on_user_id"
     t.index ["wallet_template_id"], name: "index_trade_wallets_on_wallet_template_id"
+  end
+
+  create_table "ui_docs", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|
+    t.string "markdown"
+    t.string "title"
+    t.string "html"
+    t.string "identifier"
+    t.string "controller_name"
+    t.string "action_name"
+    t.string "note"
+    t.datetime "synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "wechat_apps", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|
