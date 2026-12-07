@@ -49,6 +49,6 @@ Rails.application.configure do
 end
 
 Rails.application.routes.default_url_options = {
-  host: ENV['HOST'],
+  host: ENV['HOST'] || 'one.work',
   protocol: 'https'
 }
