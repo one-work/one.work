@@ -8,7 +8,7 @@ Rails.application.configure do
   config.action_controller.perform_caching = true
   config.action_controller.asset_host = "#{ENV['ASSET_HOST']}"
 
-  config.cache_store = :solid_cache_store
+  config.cache_store = ENV['RACTORIZE'] == '1' ? :null_store : :solid_cache_store
 
   config.public_file_server.enabled = true
 
