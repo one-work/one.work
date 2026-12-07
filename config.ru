@@ -2,5 +2,8 @@
 
 require_relative 'config/environment'
 
+ActiveSupport::Ractors.unshareable_proc_action = :raise
+Rails.application.ractorize!
+
 run Rails.application
 Rails.application.load_server

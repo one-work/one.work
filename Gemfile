@@ -3,6 +3,7 @@ git_source(:gitee) { |repo| "https://gitee.com/#{repo}.git" }
 
 # 核心依赖
 gem 'rails', gitee: 'yicanzhiji/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
+gem 'rack', github: 'rack/rack', branch: 'main'
 gem 'pg'
 gem 'puma'
 gem 'kino'
