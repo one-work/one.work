@@ -5,6 +5,7 @@ git_source(:gitee) { |repo| "https://gitee.com/#{repo}.git" }
 gem 'rails', gitee: 'yicanzhiji/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
 gem 'pg'
 gem 'puma'
+gem 'kino'
 gem 'jbuilder'
 gem 'kamal', '2.12.0', require: false
 gem 'rails_deploy', path: 'engine/rails_deploy', require: false
