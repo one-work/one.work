@@ -8,14 +8,14 @@ module OneWork
     config.load_defaults Rails::VERSION::STRING.to_f
 
     config.autoload_paths += Dir[
-      "#{config.root}/app/models/oauth_user".freeze,
-      "#{config.root}/app/models/verify_token".freeze,
-      "#{config.root}/app/models/provider".freeze
+      "#{config.root}/app/models/oauth_user",
+      "#{config.root}/app/models/verify_token",
+      "#{config.root}/app/models/provider"
     ]
     config.eager_load_paths += Dir[
-      "#{config.root}/app/models/oauth_user".freeze,
-      "#{config.root}/app/models/verify_token".freeze,
-      "#{config.root}/app/models/provider".freeze
+      "#{config.root}/app/models/oauth_user",
+      "#{config.root}/app/models/verify_token",
+      "#{config.root}/app/models/provider"
     ]
 
     config.time_zone = 'Beijing'
