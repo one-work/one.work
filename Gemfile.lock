@@ -126,13 +126,6 @@ GIT
     tencentcloud-sdk-dnspod (3.0.1301)
       tencentcloud-sdk-common (~> 3.0)
 
-GIT
-  remote: https://github.com/rack/rack.git
-  revision: 2e175f4a6911ed64446e31c2758780a0e279949f
-  branch: main
-  specs:
-    rack (3.2.0)
-
 PATH
   remote: engine/default_form
   specs:
@@ -577,6 +570,7 @@ GEM
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
+    rack (3.2.9)
     rack-protection (4.2.2)
       base64 (>= 0.1.0)
       logger (>= 1.6.0)
@@ -612,7 +606,7 @@ GEM
     regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
-    rexml (3.4.5)
+    rexml (3.4.6)
     rotp (6.4.0)
     rouge (5.1.0)
       strscan (~> 3.1)
@@ -712,7 +706,6 @@ DEPENDENCIES
   propshaft
   psych-pure
   puma
-  rack!
   rails!
   rails-active_search!
   rails_alipay!
