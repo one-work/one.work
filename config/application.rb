@@ -20,7 +20,7 @@ module OneWork
 
     config.time_zone = 'Beijing'
     config.ssl_options = { hsts: { subdomains: true } }
-    config.logger = ActiveSupport::TaggedLogging.ractor_logger(config.default_log_file, 'daily')
+    config.logger = ActiveSupport::Logger.new(config.default_log_file, 'daily')
     config.generators do |g|
       g.stylesheets false
       g.javasricpts false
