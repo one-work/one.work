@@ -1,6 +1,6 @@
 GIT
   remote: https://gitee.com/yicanzhiji/rails.git
-  revision: ad396eb06bc4510ab33e49f43f7952c348b795f4
+  revision: 5a40ffd10342d1f01682c46600594f42f0ca81bb
   specs:
     actioncable (8.2.0.alpha)
       actionpack (= 8.2.0.alpha)
@@ -406,7 +406,7 @@ GEM
       irb (~> 1.10)
       reline (>= 0.3.8)
     dotenv (3.2.0)
-    drb (2.2.3)
+    drb (2.3.0)
     ed25519 (1.4.0)
     erb (6.1.0)
     erubi (1.13.1)
