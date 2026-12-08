@@ -6,7 +6,7 @@ gem 'rails', gitee: 'yicanzhiji/rails'  # 仅仅同步 rails/rails 官方最新�
 gem 'rack', github: 'rack/rack', branch: 'main'
 gem 'pg'
 gem 'puma'
-gem 'kino'
+#gem 'kino'
 gem 'jbuilder'
 gem 'kamal', '2.12.0', require: false
 gem 'rails_deploy', path: 'engine/rails_deploy', require: false
