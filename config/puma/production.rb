@@ -1,8 +1,8 @@
 dir = ENV['PWD']
 
 port 3000
-workers :auto
-threads 2, 6
+workers 2
+threads 2, 12
 environment 'production'
 directory dir
 
