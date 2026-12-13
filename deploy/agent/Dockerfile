@@ -23,6 +23,7 @@ RUN apk update
 RUN apk add --update --no-cache curl libgit2 poppler-glib vips tzdata libpq-dev fish postgresql18-client git openssh docker-cli docker-cli-buildx gcompat
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
+RUN ln -sf /bin/nice /usr/bin/nice
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
