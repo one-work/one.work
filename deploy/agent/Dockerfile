@@ -2,7 +2,7 @@ FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-rc-bookworm AS base
 
 # Rails App 所在位置
 WORKDIR /rails
-ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle' BUNDLE_WITHOUT='development'
+ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
 #RUN sed -i 's#https\?://dl-cdn.alpinelinux.org/alpine#https://mirrors.ustc.edu.cn/alpine#g' /etc/apk/repositories
@@ -23,7 +23,8 @@ RUN apt-get update
 RUN apt-get install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 libvips42 tzdata libpq-dev bash postgresql-client git openssh-client
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
-RUN bundle config set --local path /usr/local/bundle
+RUN bundle config set --local path ${BUNDLE_PATH}
+RUN bundle config set --local without development
 RUN mkdir -p /home/user
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
