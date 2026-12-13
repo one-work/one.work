@@ -1,4 +1,5 @@
 registry:
   server: ccr.ccs.tencentyun.com
   username: '100000539171'
-  password: KAMAL_REGISTRY_PASSWORD
+  password:
+    - KAMAL_REGISTRY_PASSWORD
