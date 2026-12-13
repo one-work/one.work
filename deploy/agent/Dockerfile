@@ -23,6 +23,7 @@ RUN apt-get update
 RUN apt-get install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 libvips42 tzdata libpq-dev bash postgresql-client git openssh-client
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
+RUN bundle config set --local path /usr/local/bundle
 RUN mkdir -p /home/user
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
