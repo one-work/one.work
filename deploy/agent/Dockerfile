@@ -7,7 +7,7 @@ ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle' BUNDLE_WITHOUT='devel
 FROM base AS build
 #RUN sed -i 's#https\?://dl-cdn.alpinelinux.org/alpine#https://mirrors.ustc.edu.cn/alpine#g' /etc/apk/repositories
 RUN apt-get update
-RUN apk-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev libffi-dev git
+RUN apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev libffi-dev git
 
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
