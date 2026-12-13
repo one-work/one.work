@@ -1,3 +1,4 @@
+image: one-work/work
 registry:
   server: ccr.ccs.tencentyun.com
   username: '100000539171'
