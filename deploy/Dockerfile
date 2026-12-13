@@ -29,6 +29,6 @@ COPY --from=build /rails /rails
 
 RUN chmod +x deploy/entrypoint_rails.sh
 
-EXPOSE 9000
+EXPOSE 3000
 
 CMD ["deploy/entrypoint_rails.sh"]

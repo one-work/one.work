@@ -4,3 +4,7 @@ registry:
   username: '100000539171'
   password:
     - KAMAL_REGISTRY_PASSWORD
+
+
+builder:
+  dockerfile: deploy/agent/Dockerfile
