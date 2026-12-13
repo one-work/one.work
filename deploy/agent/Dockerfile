@@ -24,6 +24,7 @@ RUN apk add --update --no-cache curl libgit2 poppler-glib vips tzdata libpq-dev 
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN ln -sf /bin/nice /usr/bin/nice
+RUN ln -sf /bin/ionice /usr/bin/ionice
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
