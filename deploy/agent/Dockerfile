@@ -34,5 +34,6 @@ COPY --from=ccr.ccs.tencentyun.com/ags-image/envd:v0.5.14 --chmod=755 /usr/bin/e
 RUN chmod +x deploy/entrypoint_rails.sh
 
 EXPOSE 3000
+ENTRYPOINT []
 
 CMD ["deploy/entrypoint_rails.sh"]
