@@ -13,6 +13,8 @@ RUN apt-get install -y --no-install-recommends build-essential libpq-dev libyaml
 COPY Gemfile Gemfile.lock ./
 COPY vendor/package engine
 #RUN bundle config mirror.https://rubygems.org https://mirrors.ustc.edu.cn/rubygems/
+RUN bundle config set --local path ${BUNDLE_PATH}
+RUN bundle config set --local without development
 RUN bundle install && rm -rf ~/.bundle/ ${BUNDLE_PATH}/ruby/*/cache ${BUNDLE_PATH}/ruby/*/bundler/gems/*/.git
 
 COPY . .
@@ -23,8 +25,6 @@ RUN apt-get update
 RUN apt-get install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 libvips42 tzdata libpq-dev bash postgresql-client git openssh-client
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
-RUN bundle config set --local path ${BUNDLE_PATH}
-RUN bundle config set --local without development
 RUN mkdir -p /home/user
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
