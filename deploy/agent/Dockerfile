@@ -29,8 +29,8 @@ RUN mkdir -p /home/user
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
-RUN bundle config set path ${BUNDLE_PATH}
-RUN bundle config set without development
+RUN bundle config set --global path ${BUNDLE_PATH}
+RUN bundle config set --global without development
 COPY --from=ccr.ccs.tencentyun.com/ags-image/envd:v0.5.14 --chmod=755 /usr/bin/envd /usr/bin/envd
 
 RUN chmod +x deploy/entrypoint_rails.sh
