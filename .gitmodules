@@ -1,99 +1,99 @@
 [submodule "engine/rails_crm"]
   path = engine/rails_crm
-  url = git@github.com:one-work/rails_crm.git
+  url = ../rails_crm.git
 [submodule "engine/rails_cms"]
   path = engine/rails_cms
-  url = git@github.com:one-work/rails_cms.git
+  url = ../rails_cms.git
 [submodule "engine/rails_org"]
   path = engine/rails_org
-  url = git@github.com:one-work/rails_org.git
+  url = ../rails_org.git
 [submodule "engine/rails_data"]
   path = engine/rails_data
-  url = git@github.com:one-work/rails_data.git
+  url = ../rails_data.git
 [submodule "engine/rails_ship"]
   path = engine/rails_ship
-  url = git@github.com:one-work/rails_ship.git
+  url = ../rails_ship.git
 [submodule "engine/rails_sync"]
   path = engine/rails_sync
-  url = git@github.com:one-work/rails_sync.git
+  url = ../rails_sync.git
 [submodule "engine/rails_audit"]
   path = engine/rails_audit
-  url = git@github.com:one-work/rails_audit.git
+  url = ../rails_audit.git
 [submodule "engine/rails_bench"]
   path = engine/rails_bench
-  url = git@github.com:one-work/rails_bench.git
+  url = ../rails_bench.git
 [submodule "engine/rails_email"]
   path = engine/rails_email
-  url = git@github.com:one-work/rails_email.git
+  url = ../rails_email.git
 [submodule "engine/rails_event"]
   path = engine/rails_event
-  url = git@github.com:one-work/rails_event.git
+  url = ../rails_event.git
 [submodule "engine/rails_trade"]
   path = engine/rails_trade
-  url = git@github.com:one-work/rails_trade.git
+  url = ../rails_trade.git
 [submodule "engine/rails_attend"]
   path = engine/rails_attend
-  url = git@github.com:one-work/rails_attend.git
+  url = ../rails_attend.git
 [submodule "engine/rails_detail"]
   path = engine/rails_detail
-  url = git@github.com:one-work/rails_detail.git
+  url = ../rails_detail.git
 [submodule "engine/rails_douyin"]
   path = engine/rails_douyin
-  url = git@github.com:one-work/rails_douyin.git
+  url = ../rails_douyin.git
 [submodule "engine/rails_growth"]
   path = engine/rails_growth
-  url = git@github.com:one-work/rails_growth.git
+  url = ../rails_growth.git
 [submodule "engine/rails_notice"]
   path = engine/rails_notice
-  url = git@github.com:one-work/rails_notice.git
+  url = ../rails_notice.git
 [submodule "engine/rails_wechat"]
   path = engine/rails_wechat
-  url = git@github.com:one-work/rails_wechat.git
+  url = ../rails_wechat.git
 [submodule "engine/rails_factory"]
   path = engine/rails_factory
-  url = git@github.com:one-work/rails_factory.git
+  url = ../rails_factory.git
 [submodule "engine/rails_finance"]
   path = engine/rails_finance
-  url = git@github.com:one-work/rails_finance.git
+  url = ../rails_finance.git
 [submodule "engine/rails_space"]
   path = engine/rails_space
-  url = git@github.com:one-work/rails_space.git
+  url = ../rails_space.git
 [submodule "engine/rails_interact"]
   path = engine/rails_interact
-  url = git@github.com:one-work/rails_interact.git
+  url = ../rails_interact.git
 [submodule "engine/rails_markdown"]
   path = engine/rails_markdown
-  url = git@github.com:one-work/rails_markdown.git
+  url = ../rails_markdown.git
 [submodule "engine/rails_alipay"]
   path = engine/rails_alipay
-  url = git@github.com:one-work/rails_alipay.git
+  url = ../rails_alipay.git
 [submodule "engine/rails_deploy"]
   path = engine/rails_deploy
-  url = git@github.com:one-work/rails_deploy.git
+  url = ../rails_deploy.git
 [submodule "engine/rails_one_ai"]
   path = engine/rails_one_ai
-  url = git@github.com:one-work/rails_one_ai.git
+  url = ../rails_one_ai.git
 [submodule "engine/rails_print"]
   path = engine/rails_print
-  url = git@github.com:one-work/rails_print.git
+  url = ../rails_print.git
 [submodule "engine/rails_auth"]
   path = engine/rails_auth
-  url = git@github.com:one-work/rails_auth.git
+  url = ../rails_auth.git
 [submodule "engine/rails_com"]
   path = engine/rails_com
-  url = git@github.com:one-work/rails_com.git
+  url = ../rails_com.git
 [submodule "engine/rails_ui"]
   path = engine/rails_ui
-  url = git@github.com:one-work/rails_ui.git
+  url = ../rails_ui.git
 [submodule "engine/default_form"]
   path = engine/default_form
-  url = git@github.com:one-work/default_form.git
+  url = ../default_form.git
 [submodule "engine/default_where"]
   path = engine/default_where
-  url = git@github.com:one-work/default_where.git
+  url = ../default_where.git
 [submodule "engine/upyun_rails"]
   path = engine/upyun_rails
-  url = git@github.com:qinmingyuan/upyun_rails.git
+  url = ../upyun_rails.git
 [submodule "engine/rails-active_search"]
   path = engine/rails-active_search
-  url = git@github.com:qinmingyuan/rails-active_search.git
+  url = ../rails-active_search.git
