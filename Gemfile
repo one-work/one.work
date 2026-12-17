@@ -29,6 +29,7 @@ gem 'octokit'
 gem 'omniauth-rails_csrf_protection'
 git 'https://github.com/qinmingyuan/tencentcloud-sdk-ruby.git' do
   gem 'tencentcloud-sdk-dnspod'
+  gem 'tencentcloud-sdk-tcr'
   gem 'tencentcloud-sdk-ags'
 end
 

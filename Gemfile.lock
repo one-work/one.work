@@ -136,6 +136,8 @@ GIT
     tencentcloud-sdk-common (3.0.1380)
     tencentcloud-sdk-dnspod (3.0.1301)
       tencentcloud-sdk-common (~> 3.0)
+    tencentcloud-sdk-tcr (3.0.1362)
+      tencentcloud-sdk-common (~> 3.0)
 
 PATH
   remote: engine/default_form
@@ -757,6 +759,7 @@ DEPENDENCIES
   selenium-webdriver
   tencentcloud-sdk-ags!
   tencentcloud-sdk-dnspod!
+  tencentcloud-sdk-tcr!
   upyun_rails!
   web-console
   xsv
