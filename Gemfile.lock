@@ -131,6 +131,8 @@ GIT
   remote: https://github.com/qinmingyuan/tencentcloud-sdk-ruby.git
   revision: 4aeb9b4bf5d840f7b26d257886a765b110efe284
   specs:
+    tencentcloud-sdk-ags (3.0.1380)
+      tencentcloud-sdk-common (~> 3.0)
     tencentcloud-sdk-common (3.0.1380)
     tencentcloud-sdk-dnspod (3.0.1301)
       tencentcloud-sdk-common (~> 3.0)
@@ -753,6 +755,7 @@ DEPENDENCIES
   sass-embedded
   sd_notify
   selenium-webdriver
+  tencentcloud-sdk-ags!
   tencentcloud-sdk-dnspod!
   upyun_rails!
   web-console
