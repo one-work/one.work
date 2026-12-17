@@ -1,6 +1,15 @@
 GIT
-  remote: https://gitee.com/yicanzhiji/rails.git
-  revision: 9ccef82eeaf70aef62963cee2cc372d1398ebd44
+  remote: git@git.one.work:one-work/e2b-ruby.git
+  revision: 6ebb622e6890ac2775ac9027a6eae8e37459c5d3
+  specs:
+    e2b (0.4.2)
+      base64 (~> 0.2)
+      faraday (>= 1.0, < 3.0)
+      faraday-multipart (~> 1.0)
+
+GIT
+  remote: git@git.one.work:one-work/rails.git
+  revision: d5e5a12542136933b53277de8a2c8cd5e576ee0e
   specs:
     actioncable (8.2.0.alpha)
       actionpack (= 8.2.0.alpha)
@@ -372,7 +381,7 @@ GEM
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.0.0)
       faraday-retry (>= 1.0, < 3.0.0)
-    action_text-trix (2.1.20)
+    action_text-trix (2.1.21)
       railties
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
@@ -399,10 +408,10 @@ GEM
       with_advisory_lock (>= 7.6.0)
       zeitwerk (~> 2.7)
     concurrent-ruby (1.3.8)
-    crass (1.0.9)
+    crass (1.0.10)
     csv (3.3.7)
-    date (3.6.0)
-    debug (1.11.1)
+    date (3.7.1)
+    debug (1.12.0)
       irb (~> 1.10)
       reline (>= 0.3.8)
     dotenv (3.2.0)
@@ -412,10 +421,12 @@ GEM
     erubi (1.13.1)
     et-orbi (1.4.2)
       tzinfo
-    faraday (2.15.1)
+    faraday (2.16.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
+    faraday-multipart (1.2.0)
+      multipart-post (~> 2.0)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
     faraday-retry (2.4.0)
@@ -427,20 +438,19 @@ GEM
       raabro (~> 1.4)
     globalid (1.5.0)
       activesupport (>= 6.1)
-    google-protobuf (4.36.2)
-      bigdecimal
+    google-protobuf (4.37.0)
       rake (~> 13.3)
     hashie (6.0.0)
       logger
     herb (0.11.3)
-    http-2 (1.3.1)
+    http-2 (1.3.2)
     http-form_data (2.3.0)
-    httpx (1.9.3)
+    httpx (1.9.5)
       http-2 (>= 1.3.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     image_processing (2.3.1)
-    io-console (0.9.5)
+    io-console (0.9.6)
     irb (1.19.0)
       pp (>= 0.6.0)
       prism (>= 1.3.0)
@@ -449,7 +459,7 @@ GEM
     jbuilder (2.15.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (3.2.0)
+    json (3.3.1)
     jwt (3.4.0)
       base64
     kamal (2.12.0)
@@ -499,11 +509,12 @@ GEM
       monetize (~> 1.9)
       money (~> 6.13)
       railties (>= 3.0)
+    multipart-post (2.4.1)
     mutex_m (0.3.0)
-    net-http (0.10.0)
+    net-http (0.11.1)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
-    net-imap (0.6.8)
+    net-imap (0.6.9)
       date
       net-protocol
     net-pop (0.1.2)
@@ -530,7 +541,7 @@ GEM
     octokit (10.0.0)
       faraday (>= 1, < 3)
       sawyer (~> 0.9)
-    omniauth (2.4.2)
+    omniauth (2.4.3)
       hashie (>= 3.5.2)
       logger
       rack (>= 2.2.8)
@@ -541,7 +552,7 @@ GEM
     ostruct (0.6.3)
     pdf-core (0.10.0)
     pg (1.7.1)
-    positioning (0.5.0)
+    positioning (0.5.1)
       activerecord (>= 7.2)
       activesupport (>= 7.2)
     pp (0.6.4)
@@ -553,12 +564,12 @@ GEM
     prawn-table (0.2.2)
       prawn (>= 1.3.0, < 3.0.0)
     prettyprint (0.2.1)
-    prism (2.2.0)
+    prism (2.3.0)
     propshaft (1.3.2)
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
       rack
-    psych (5.5.2)
+    psych (5.5.4)
       date
       stringio
     psych-pure (0.3.1)
@@ -593,7 +604,7 @@ GEM
     rb-fsevent (0.11.2)
     rb-inotify (0.11.1)
       ffi (~> 1.0)
-    rbs (4.2.0)
+    rbs (4.3.0)
       logger
       prism (>= 1.6.0)
       tsort
@@ -603,9 +614,9 @@ GEM
       rbs (>= 4.0.0)
       tsort
     regexp_parser (2.13.4)
-    reline (0.7.0)
-      io-console (~> 0.5)
-    rexml (3.4.6)
+    reline (0.8.0)
+      io-console (~> 0.9)
+    rexml (3.4.8)
     rotp (6.4.0)
     rouge (5.1.0)
       strscan (~> 3.1)
@@ -614,14 +625,14 @@ GEM
       rqrcode_core (~> 2.0)
     rqrcode_core (2.1.0)
     rubyzip (3.7.1)
-    sass-embedded (1.109.0-arm64-darwin)
+    sass-embedded (2.1.0-arm64-darwin)
       google-protobuf (~> 4.31)
     sawyer (0.9.3)
       addressable (>= 2.3.5)
       faraday (>= 0.17.3, < 3)
     sd_notify (0.1.1)
     securerandom (0.4.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -645,8 +656,8 @@ GEM
       net-sftp (>= 2.1.2)
       net-ssh (>= 2.8.0)
       ostruct
-    stringio (3.2.0)
-    strscan (3.1.8)
+    stringio (3.2.3)
+    strscan (3.2.0)
     thor (1.5.0)
     timeout (0.6.1)
     tsort (0.2.0)
@@ -657,7 +668,7 @@ GEM
       railties (>= 7.1.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    uri (1.1.2)
+    uri (1.1.4)
     useragent (0.16.11)
     web-console (4.3.0)
       actionview (>= 8.0.0)
@@ -670,7 +681,7 @@ GEM
     websocket-extensions (0.3.0)
     with_advisory_lock (7.6.0)
       activerecord (>= 7.2)
-    write_xlsx (1.15.3)
+    write_xlsx (1.15.5)
       nkf
       rubyzip (>= 2.4.0, < 4.0)
     xpath (3.2.0)
@@ -691,6 +702,7 @@ DEPENDENCIES
   debug
   default_form!
   default_where!
+  e2b!
   image_processing
   jbuilder
   kamal (= 2.12.0)
