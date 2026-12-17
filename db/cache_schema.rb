@@ -14,7 +14,7 @@ ActiveRecord::Schema[8.2].define(version: 2025_07_12_150319) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
-  create_table "solid_cache_entries", force: :cascade do |t|
+  create_table "solid_cache_entries", id: :bigserial, force: :cascade do |t|
     t.integer "byte_size", null: false
     t.datetime "created_at", null: false
     t.binary "key", null: false

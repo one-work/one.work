@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_17_201816) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1759,6 +1759,12 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
     t.index ["organ_id"], name: "index_douyin_shops_on_organ_id"
   end
 
+  create_table "e2b_instances", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|
+    t.string "uid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "email_logs", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|
     t.string "action_name"
     t.string "cc_to"
@@ -1995,7 +2001,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
     t.index ["place_id"], name: "index_eventual_halls_on_place_id"
   end
 
-  create_table "eventual_place_plans", force: :cascade do |t|
+  create_table "eventual_place_plans", id: :bigserial, force: :cascade do |t|
     t.uuid "place_id"
     t.uuid "event_id"
     t.date "plan_on"
@@ -3215,7 +3221,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
     t.index ["organ_id"], name: "index_markdown_gits_on_organ_id"
   end
 
-  create_table "markdown_post_documents", force: :cascade do |t|
+  create_table "markdown_post_documents", id: :bigserial, force: :cascade do |t|
     t.uuid "post_id", null: false
     t.text "title"
     t.tsvector "title_vector"
@@ -3793,6 +3799,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_092350) do
     t.jsonb "extra"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "encoding"
   end
 
   create_table "print_tasks", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|

@@ -46,7 +46,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "synced_at"
   end
 
-  create_table "meta_actions", force: :cascade do |t|
+  create_table "meta_actions", id: :bigserial, force: :cascade do |t|
     t.string "namespace_identifier", null: false
     t.string "business_identifier", null: false
     t.string "controller_path", null: false
@@ -66,7 +66,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_businesses", force: :cascade do |t|
+  create_table "meta_businesses", id: :bigserial, force: :cascade do |t|
     t.string "name"
     t.string "identifier", null: false
     t.integer "position"
@@ -75,7 +75,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_columns", force: :cascade do |t|
+  create_table "meta_columns", id: :bigserial, force: :cascade do |t|
     t.string "record_name"
     t.string "column_name"
     t.string "sql_type"
@@ -90,7 +90,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_controllers", force: :cascade do |t|
+  create_table "meta_controllers", id: :bigserial, force: :cascade do |t|
     t.string "namespace_identifier", null: false
     t.string "business_identifier", null: false
     t.string "controller_path", null: false
@@ -101,7 +101,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_namespaces", force: :cascade do |t|
+  create_table "meta_namespaces", id: :bigserial, force: :cascade do |t|
     t.string "name"
     t.string "identifier", null: false
     t.boolean "verify_organ"
@@ -111,14 +111,14 @@ ActiveRecord::Schema[8.2].define(version: 2026_10_29_083733) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_operations", force: :cascade do |t|
+  create_table "meta_operations", id: :bigserial, force: :cascade do |t|
     t.string "action_name"
     t.string "operation"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "meta_records", force: :cascade do |t|
+  create_table "meta_records", id: :bigserial, force: :cascade do |t|
     t.string "name"
     t.string "record_name"
     t.string "table_name"
