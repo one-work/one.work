@@ -10,7 +10,10 @@ module E2b
       sandbox = E2B::Sandbox.create(
         template: 'web',
         api_key: Rails.app.creds.require(:e2b),
-        domain: 'ap-guangzhou.tencentags.com'
+        domain: 'ap-guangzhou.tencentags.com',
+        envs: {
+          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key)
+        }
       )
       self.create(uid: sandbox.id)
     end
