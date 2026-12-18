@@ -3,7 +3,7 @@ module E2b
     attribute :uid, :string
 
     def sandbox
-      Sandbox.connect(uid, api_key: Rails.app.creds.require(:e2b))
+      E2B::Sandbox.connect(uid, api_key: Rails.app.creds.require(:e2b))
     end
 
     def preview_url
