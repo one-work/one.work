@@ -3,7 +3,7 @@ module E2b
     attribute :uid, :string
 
     def sandbox
-      E2B::Sandbox.connect(uid, api_key: Rails.app.creds.require(:e2b))
+      E2B::Sandbox.connect(uid)
     end
 
     def preview_url
@@ -13,11 +13,11 @@ module E2b
     def self.create_ins
       sandbox = E2B::Sandbox.create(
         template: 'web',
-        api_key: Rails.app.creds.require(:e2b),
-        domain: 'ap-guangzhou.tencentags.com',
         secure: false,
         envs: {
-          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key)
+          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
+          'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
+          'OPENCODE_MODEL' => 'opencode-go/kimi-k3.1-pro'
         }
       )
       self.create(uid: sandbox.id)
