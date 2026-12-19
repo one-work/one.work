@@ -10,10 +10,11 @@ module E2b
       "https://3000-#{uid}.ap-guangzhou.tencentags.com"
     end
 
-    def self.create_ins
+    def self.create_ins(timeout = 3600)
       sandbox = E2B::Sandbox.create(
         template: 'web',
         secure: false,
+        timeout: timeout,
         envs: {
           'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
           'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
