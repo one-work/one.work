@@ -1,0 +1,21 @@
+<%=
+  tr_tag(
+    model,
+    {
+      href: model.dev_url,
+      icon: 'laptop',
+      title: '开发',
+      target: '_blank',
+      position: 0
+    },
+    {
+      href: model.preview_url,
+      icon: 'sunglasses',
+      title: '预览',
+      target: '_blank',
+      position: 0
+    },
+    icons: ['show', 'destroy'],
+    id: "instance_#{model.id}"
+  ) { yield }
+%>
