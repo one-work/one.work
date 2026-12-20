@@ -16,7 +16,7 @@ module E2b
     end
 
     def kill_sandbox
-      E2B::Instance.kill(uid)
+      E2B::Sandbox.kill(uid)
     end
 
     def sandbox
