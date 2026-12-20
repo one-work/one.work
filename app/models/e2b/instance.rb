@@ -7,7 +7,7 @@ module E2b
 
     belongs_to :user, class_name: 'Auth::User', optional: true
 
-    before_save :init_sandbox
+    before_save :init_sandbox, if: -> { uid.blank? }
 
     def init_sandbox
       sandbox = self.class.create_ins(timeout, pass: token)
@@ -32,7 +32,7 @@ module E2b
     end
 
     def self.create_ins(timeout = 3600, pass:)
-      E2B::Sandbox.create(
+      sandbox = E2B::Sandbox.create(
         template: 'web',
         secure: false,
         timeout: timeout,
@@ -43,6 +43,8 @@ module E2b
           'OPENCODE_PASSWORD' => pass
         }
       )
+      sandbox.commands.run('opencode serve --hostname 0.0.0.0', background: true, timeout: 0)
+      sandbox
     end
 
   end
