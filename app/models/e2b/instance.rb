@@ -8,10 +8,15 @@ module E2b
     belongs_to :user, class_name: 'Auth::User', optional: true
 
     before_save :init_sandbox, if: -> { uid.blank? }
+    after_destroy_commit :kill_sandbox
 
     def init_sandbox
       sandbox = self.class.create_ins(timeout, pass: token)
       self.uid = sandbox.id
+    end
+
+    def kill_sandbox
+      E2B::Instance.kill(uid)
     end
 
     def sandbox
