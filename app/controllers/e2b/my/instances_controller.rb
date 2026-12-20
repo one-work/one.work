@@ -1,4 +1,4 @@
-module Com
+module E2b
   class My::InstancesController < My::BaseController
     before_action :set_instance, only: [:show, :edit, :update, :destroy, :actions]
     before_action :set_new_instance, only: [:new, :create]
@@ -18,8 +18,9 @@ module Com
 
     def instance_params
       p = params.fetch(:instance, {}).permit(
-        :name
+        :timeout
       )
+      p.with_defaults! timeout: 60
       p.merge! user_id: current_user.id
     end
 

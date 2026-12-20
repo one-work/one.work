@@ -2,6 +2,7 @@ module E2b
   class Instance < ApplicationRecord
     attribute :uid, :string
     attribute :title, :string
+    attribute :timeout, :integer
 
     belongs_to :user, class_name: 'Auth::User', optional: true
 
