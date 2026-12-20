@@ -4,5 +4,6 @@ light:
   - chart-line
   - circle-check
   - cubes
+  - face-meh
 solid:
   - code-commit

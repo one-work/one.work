@@ -1,6 +1,9 @@
 module E2b
   class Instance < ApplicationRecord
     attribute :uid, :string
+    attribute :title, :string
+
+    belongs_to :user, class_name: 'Auth::User', optional: true
 
     def sandbox
       E2B::Sandbox.connect(uid)
@@ -8,6 +11,10 @@ module E2b
 
     def preview_url
       "https://3000-#{uid}.ap-guangzhou.tencentags.com"
+    end
+
+    def dev_url
+      "https://4096-#{uid}.ap-guangzhou.tencentags.com"
     end
 
     def self.create_ins(timeout = 3600)

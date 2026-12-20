@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  draw :e2b
   resources :users, only: [:show]
   resources :schedules
 
