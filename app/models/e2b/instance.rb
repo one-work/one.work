@@ -29,10 +29,11 @@ module E2b
     def self.create_ins!(timeout = 3600, pass: SecureRandom.alphanumeric(32))
       sandbox = create_ins(timeout, pass: pass)
       self.create(uid: sandbox.id, token: pass)
+      sandbox
     end
 
     def self.create_ins(timeout = 3600, pass:)
-      sandbox = E2B::Sandbox.create(
+      E2B::Sandbox.create(
         template: 'web',
         secure: false,
         timeout: timeout,
@@ -43,8 +44,6 @@ module E2b
           'OPENCODE_PASSWORD' => pass
         }
       )
-      sandbox.commands.run('opencode serve --hostname 0.0.0.0', background: true, timeout: 0)
-      sandbox
     end
 
   end
