@@ -7,6 +7,10 @@ module E2b
       @instances = Instance.where(user_id: current_user.id).order(id: :desc).page(params[:page])
     end
 
+    def create
+      @instance.save
+    end
+
     private
     def set_instance
       @instance = Instance.where(user_id: current_user.id).find params[:id]
