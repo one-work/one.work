@@ -28,7 +28,8 @@ module E2b
     end
 
     def dev_url
-      "https://4096-#{uid}.ap-guangzhou.tencentags.com"
+      _token = Base64.urlsafe_encode64("opencode:#{token}")
+      "https://4096-#{uid}.ap-guangzhou.tencentags.com?auth_token=#{_token}"
     end
 
     def self.create_ins!(timeout = 3600, pass: SecureRandom.alphanumeric(32))

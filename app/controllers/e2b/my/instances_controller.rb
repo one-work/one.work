@@ -24,7 +24,6 @@ module E2b
       p = params.fetch(:instance, {}).permit(
         :timeout
       )
-      p.with_defaults! timeout: 60
       p.merge! user_id: current_user.id
     end
 
