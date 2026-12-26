@@ -23,6 +23,18 @@ module E2b
       E2B::Sandbox.connect(uid)
     end
 
+    def run_opencode
+      sandbox.commands.run(
+        'opencode serve --hostname 0.0.0.0 --print-logs',
+        cwd: '/rails',
+        envs: {
+          'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
+          'OPENCODE_MODEL' => 'opencode-go/kimi-k3.1-pro',
+          'OPENCODE_PASSWORD' => pass
+        }
+      )
+    end
+
     def preview_url
       "https://3000-#{uid}.ap-guangzhou.tencentags.com"
     end
@@ -34,7 +46,8 @@ module E2b
 
     def self.create_ins!(timeout = 3600, pass: SecureRandom.alphanumeric(32))
       sandbox = create_ins(timeout, pass: pass)
-      self.create(uid: sandbox.id, token: pass)
+      ins = self.create(uid: sandbox.id, token: pass)
+      ins.run_opencode
       sandbox
     end
 
@@ -44,10 +57,7 @@ module E2b
         secure: false,
         timeout: timeout,
         envs: {
-          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
-          'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
-          'OPENCODE_MODEL' => 'opencode-go/kimi-k3.1-pro',
-          'OPENCODE_PASSWORD' => pass
+          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key)
         }
       )
     end
