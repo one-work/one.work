@@ -9,9 +9,10 @@ module E2b
 
     before_save :init_sandbox, if: -> { uid.blank? }
     after_destroy_commit :kill_sandbox
+    after_create_commit :run_opencode
 
     def init_sandbox
-      sandbox = self.class.create_ins(timeout, pass: token)
+      sandbox = self.class.create_ins(timeout)
       self.uid = sandbox.id
     end
 
@@ -30,7 +31,7 @@ module E2b
         envs: {
           'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
           'OPENCODE_MODEL' => 'opencode-go/kimi-k3.1-pro',
-          'OPENCODE_PASSWORD' => pass
+          'OPENCODE_PASSWORD' => token
         }
       )
     end
@@ -44,14 +45,14 @@ module E2b
       "https://4096-#{uid}.ap-guangzhou.tencentags.com?auth_token=#{_token}"
     end
 
-    def self.create_ins!(timeout = 3600, pass: SecureRandom.alphanumeric(32))
-      sandbox = create_ins(timeout, pass: pass)
-      ins = self.create(uid: sandbox.id, token: pass)
+    def self.create_ins!(timeout = 3600)
+      sandbox = create_ins(timeout)
+      ins = self.create(uid: sandbox.id)
       ins.run_opencode
       sandbox
     end
 
-    def self.create_ins(timeout = 3600, pass:)
+    def self.create_ins(timeout = 3600)
       E2B::Sandbox.create(
         template: 'web',
         secure: false,
