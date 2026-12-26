@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 git_source(:one) { |repo| "git@git.one.work:#{repo}.git" }
 
 # 核心依赖
-gem 'rails', one: 'one-work/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
+gem 'rails', github: 'one-work/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
 #gem 'rack', github: 'rack/rack', branch: 'main'
 gem 'pg'
 gem 'puma'
@@ -22,7 +22,7 @@ gem 'net-ssh-gateway'
 gem 'xsv'
 gem 'psych-pure'
 gem 'kaminari', github: 'qinmingyuan/kaminari'
-gem 'e2b', one: 'one-work/e2b-ruby'
+gem 'e2b', github: 'one-work/e2b-ruby'
 
 # Third party
 gem 'octokit'

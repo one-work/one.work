@@ -1,5 +1,5 @@
 GIT
-  remote: git@git.one.work:one-work/e2b-ruby.git
+  remote: https://github.com/one-work/e2b-ruby.git
   revision: 6ebb622e6890ac2775ac9027a6eae8e37459c5d3
   specs:
     e2b (0.4.2)
@@ -8,7 +8,7 @@ GIT
       faraday-multipart (~> 1.0)
 
 GIT
-  remote: git@git.one.work:one-work/rails.git
+  remote: https://github.com/one-work/rails.git
   revision: d5e5a12542136933b53277de8a2c8cd5e576ee0e
   specs:
     actioncable (8.2.0.alpha)
