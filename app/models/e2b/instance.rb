@@ -27,6 +27,8 @@ module E2b
     def run_opencode
       sandbox.commands.run(
         'opencode serve --hostname 0.0.0.0 --print-logs',
+        background: true,
+        user: 'root',
         cwd: '/rails',
         envs: {
           'OPENCODE_API_KEY' => Rails.app.creds.require(:opencode),
