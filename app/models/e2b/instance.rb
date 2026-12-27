@@ -60,7 +60,8 @@ module E2b
         secure: false,
         timeout: timeout,
         envs: {
-          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key)
+          'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
+          'POSTGRES_PASSWORD' => Rails.app.creds.option(:pg_pass, default: ENV['POSTGRES_PASSWORD'])
         }
       )
     end
