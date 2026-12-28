@@ -4,12 +4,13 @@ module E2b
     skip_forgery_protection only: [:up]
 
     def up
-      Turbo::StreamsChannel.broadcast_action_later_to(
+      Turbo::StreamsChannel.broadcast_action_to(
         @instance,
         action: :update,
         target: 'instance_dev_button',
         partial: 'instance_panel_ready'
       )
+      head :ok
     end
 
     private
