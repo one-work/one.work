@@ -3,11 +3,11 @@ module E2b
     before_action :set_instance, only: [:up]
 
     def up
-      broadcast_action_to(
+      Turbo::StreamsChannel.broadcast_action_later_to(
         @instance,
         action: :update,
-        target: 'order_result',
-        partial: 'success'
+        target: 'instance_dev_button',
+        partial: 'instance_panel_ready'
       )
     end
 

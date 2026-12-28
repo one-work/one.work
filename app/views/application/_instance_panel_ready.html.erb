@@ -1,0 +1,15 @@
+<div id="instance_dev_button" class="fixed-grid has-auto-count">
+  <div class="grid">
+    <%=
+      link_to(
+        @instance.dev_url,
+        target: '_blank',
+        class: 'cell has-column-centered button is-primary is-fullwidth'
+      ) do
+    %>
+      <%= svg_tag 'laptop' %>
+      <span>开始开发</span>
+    <% end %>
+  </div>
+  <p class="text-centered text-success">服务器环境已完成准备！</p>
+</div>
