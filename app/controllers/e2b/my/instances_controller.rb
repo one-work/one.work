@@ -22,7 +22,8 @@ module E2b
 
     def instance_params
       p = params.fetch(:instance, {}).permit(
-        :timeout
+        :timeout,
+        :path
       )
       p.merge! user_id: current_user.id
     end

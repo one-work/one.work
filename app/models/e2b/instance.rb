@@ -4,6 +4,7 @@ module E2b
     attribute :title, :string
     attribute :timeout, :integer
     attribute :token, :string, default: -> { SecureRandom.alphanumeric(32) }, index: true
+    attribute :path, :string
 
     belongs_to :user, class_name: 'Auth::User', optional: true
 
@@ -39,7 +40,7 @@ module E2b
     end
 
     def preview_url
-      "https://3000-#{uid}.ap-guangzhou.tencentags.com"
+      "https://3000-#{uid}.ap-guangzhou.tencentags.com#{path}"
     end
 
     def dev_url

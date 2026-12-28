@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_20_113406) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_28_143741) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1767,6 +1767,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_20_113406) do
     t.string "title"
     t.integer "timeout"
     t.string "token"
+    t.string "path"
     t.index ["user_id"], name: "index_e2b_instances_on_user_id"
   end
 
