@@ -8,7 +8,8 @@ module E2b
         @instance,
         action: :update,
         target: 'instance_dev_button',
-        partial: 'instance_panel_ready'
+        partial: 'instance_panel_ready',
+        locals: { model: @instance }
       )
       head :ok
     end
