@@ -1,6 +1,7 @@
 module E2b
   class InstancesController < BaseController
     before_action :set_instance, only: [:up]
+    skip_forgery_protection only: [:up]
 
     def up
       Turbo::StreamsChannel.broadcast_action_later_to(
