@@ -1,4 +1,4 @@
 <%= button_to({ controller: 'e2b/my/instances', action: 'create' }, class: 'button has-column-centered is-primary') do %>
   <%= svg_tag 'face-meh', class: 'icon is-medium' %>
   <span class="size-7">开发</span>
-<% end %>
+<% end if defined?(current_user) && current_user %>
