@@ -3,7 +3,7 @@ module E2b
     attribute :uid, :string
     attribute :title, :string
     attribute :timeout, :integer
-    attribute :token, :string, default: -> { SecureRandom.alphanumeric(32) }
+    attribute :token, :string, default: -> { SecureRandom.alphanumeric(32) }, index: true
 
     belongs_to :user, class_name: 'Auth::User', optional: true
 
@@ -12,7 +12,7 @@ module E2b
     after_create_commit :run_opencode
 
     def init_sandbox
-      sandbox = self.class.create_ins(timeout)
+      sandbox = self.class.create_ins(timeout, token: token)
       self.uid = sandbox.id
     end
 
@@ -47,14 +47,14 @@ module E2b
       "https://4096-#{uid}.ap-guangzhou.tencentags.com?auth_token=#{_token}"
     end
 
-    def self.create_ins!(timeout = 3600)
-      sandbox = create_ins(timeout)
-      ins = self.create(uid: sandbox.id)
+    def self.create_ins!(timeout = 3600, token: SecureRandom.alphanumeric(32))
+      sandbox = create_ins(timeout, token: token)
+      ins = self.create(uid: sandbox.id, token: token)
       ins.run_opencode
       sandbox
     end
 
-    def self.create_ins(timeout = 3600)
+    def self.create_ins(timeout = 3600, token:)
       E2B::Sandbox.create(
         template: 'web',
         secure: false,
@@ -62,7 +62,7 @@ module E2b
         envs: {
           'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
           'POSTGRES_PASSWORD' => Rails.app.creds.option(:pg_pass, default: ENV['POSTGRES_PASSWORD']),
-          'INSTANCE' => id
+          'INSTANCE' => token
         }
       )
     end
