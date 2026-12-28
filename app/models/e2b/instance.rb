@@ -61,7 +61,8 @@ module E2b
         timeout: timeout,
         envs: {
           'RAILS_MASTER_KEY' => Rails.app.creds.require(:template_key),
-          'POSTGRES_PASSWORD' => Rails.app.creds.option(:pg_pass, default: ENV['POSTGRES_PASSWORD'])
+          'POSTGRES_PASSWORD' => Rails.app.creds.option(:pg_pass, default: ENV['POSTGRES_PASSWORD']),
+          'INSTANCE' => id
         }
       )
     end

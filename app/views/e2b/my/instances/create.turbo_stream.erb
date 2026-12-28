@@ -1,2 +1,3 @@
 <%= turbo_stream.prepend 'instance_tbody', partial: 'index_tbody', layout: 'index_tr', locals: { model: @instance } %>
-<%= turbo_stream.remove 'modal_form' %>
+
+<%= turbo_stream.append_body partial: 'instance_panel', layout: 'modal' %>

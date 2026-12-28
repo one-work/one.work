@@ -1,0 +1,9 @@
+<div class="fixed-grid has-auto-count">
+  <div class="grid">
+    <%= link_to @instance.dev_url, target: '_blank', disabled: true, class: 'cell has-column-centered button is-primary is-fullwidth' do %>
+      <%= svg_tag 'laptop' %>
+      <span>开始开发</span>
+    <% end %>
+  </div>
+</div>
+<p class="text-centered">服务器正在准备开发环境和测试数据，预计 2～3 秒完成</p>
