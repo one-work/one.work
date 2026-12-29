@@ -40,7 +40,9 @@ module E2b
     end
 
     def preview_url
-      "https://3000-#{uid}.ap-guangzhou.tencentags.com#{path}"
+      url = URI("https://3000-#{uid}.ap-guangzhou.tencentags.com#{path}")
+      url.query = [url.query, "auth_token=#{user.auth_token}"].compact_blank.join('&')
+      url
     end
 
     def dev_url
