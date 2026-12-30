@@ -50,6 +50,10 @@ module E2b
       "https://4096-#{uid}.ap-guangzhou.tencentags.com?auth_token=#{_token}"
     end
 
+    def github_client
+      client = Octokit::Client.new(access_token: Rails.app.creds.require(:gh_key))
+    end
+
     def self.create_ins!(timeout = 3600, token: SecureRandom.alphanumeric(32))
       sandbox = create_ins(timeout, token: token)
       ins = self.create(uid: sandbox.id, token: token)
