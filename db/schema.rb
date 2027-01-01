@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_28_143741) do
+ActiveRecord::Schema[8.2].define(version: 2027_01_01_133718) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -3215,6 +3215,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_28_143741) do
     t.datetime "updated_at", null: false
     t.string "state"
     t.uuid "organ_id"
+    t.string "name"
     t.index ["organ_id"], name: "index_markdown_github_apps_on_organ_id"
   end
 
