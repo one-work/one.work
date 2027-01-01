@@ -33,6 +33,7 @@ env:
   secret:
     - POSTGRES_PASSWORD
     - RAILS_MASTER_KEY
+    - GITHUB_PRIVATE_KEY
 
 builder:
   dockerfile: deploy/Dockerfile
