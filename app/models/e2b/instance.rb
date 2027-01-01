@@ -56,7 +56,7 @@ module E2b
       token = app.get_token
       client = Octokit::Client.new(access_token: token)
       r = client.fork('one-work/template', { organization: 'one-work', repo: uid, default_branch_only: true })
-      url = "https://x-access-token:#{token}@github.com/one-work/#{repo}.git"
+      url = "https://x-access-token:#{token}@github.com/one-work/#{uid}.git"
 
       sandbox.commands.run(
         "git remote set-url origin #{url}",
