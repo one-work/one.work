@@ -55,7 +55,7 @@ module E2b
       app = GithubApp.find_by(name: 'one.work')
       token = app.get_token
       client = Octokit::Client.new(access_token: token)
-      r = client.fork('one-work/template', { organization: 'one-work', repo: uid, default_branch_only: true })
+      r = client.fork("one-work/#{uid}", { organization: 'one-work', repo: 'template', default_branch_only: true })
       url = "https://x-access-token:#{token}@github.com/one-work/#{uid}.git"
 
       sandbox.commands.run(
