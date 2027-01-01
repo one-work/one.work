@@ -11,6 +11,7 @@ module E2b
     before_save :init_sandbox, if: -> { uid.blank? }
     after_destroy_commit :kill_sandbox
     after_create_commit :run_opencode
+    after_create_commit :init_github_project
 
     def init_sandbox
       sandbox = self.class.create_ins(timeout, token: token)
@@ -48,6 +49,11 @@ module E2b
     def dev_url
       _token = Base64.urlsafe_encode64("opencode:#{token}")
       "https://4096-#{uid}.ap-guangzhou.tencentags.com?auth_token=#{_token}"
+    end
+
+    def init_github_project
+      app = GithubApp.find_by(name: 'one.work')
+      app.client.fork('one-work/template', { organization: 'one-work', repo: uid, default_branch_only: true })
     end
 
     def self.create_ins!(timeout = 3600, token: SecureRandom.alphanumeric(32))
