@@ -55,7 +55,7 @@ module E2b
       app = GithubApp.find_by(name: 'one.work')
       token = app.get_token
       client = Octokit::Client.new(access_token: token)
-      r = client.fork('one-work/template', organization: 'one-work', repo: uid, default_branch_only: true)
+      client.fork('one-work/template', organization: 'one-work', name: uid, default_branch_only: true)
       url = "https://x-access-token:#{token}@github.com/one-work/#{uid}.git"
 
       sandbox.commands.run(
@@ -63,7 +63,6 @@ module E2b
         user: 'root',
         cwd: '/rails'
       )
-      client
     end
 
     def self.create_ins!(timeout = 3600, token: SecureRandom.alphanumeric(32))
