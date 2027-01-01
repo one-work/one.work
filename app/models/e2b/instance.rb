@@ -53,7 +53,15 @@ module E2b
 
     def init_github_project
       app = GithubApp.find_by(name: 'one.work')
-      app.client.fork('one-work/template', { organization: 'one-work', repo: uid, default_branch_only: true })
+      r = app.client.fork('one-work/template', { organization: 'one-work', repo: uid, default_branch_only: true })
+      repo = app.get_token("one-work/#{uid}")
+      
+      sandbox.commands.run(
+        "git remote set-url origin #{repo}",
+        user: 'root',
+        cwd: '/rails'
+      )
+      r
     end
 
     def self.create_ins!(timeout = 3600, token: SecureRandom.alphanumeric(32))
